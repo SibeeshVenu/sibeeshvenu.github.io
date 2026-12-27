@@ -1,26 +1,26 @@
 ---
-import { profile, stackOverflow, yearsExperience } from '../data/profile';
+import { headline, profile, socialLinks, stats } from '../data/profile';
 ---
 <section id="home" class="hero">
   <div class="container">
     <div class="hero-content">
-      <div class="hero-text">
-        <p class="hero-greeting">Hello, I'm</p>
-        <h1 class="hero-title">{profile.name}</h1>
-        <h2 class="hero-subtitle">{profile.role} at {profile.company}</h2>
-        <p class="hero-description">
-          Specialising in security engineering, threat intelligence, cloud platforms, and large-scale distributed systems.
-          Former Microsoft MVP (2016-2022) | {stackOverflow.reputationShort} Stack Overflow Rep | Published Author |{' '}
-          {yearsExperience}+ years building scalable, secure cloud solutions.
-        </p>
+      <div>
+        <p class="eyebrow">{profile.role} at {profile.company} · {profile.location}</p>
+        <h1 class="hero-title">{headline}</h1>
         <div class="hero-buttons">
-          <a href="#contact" class="btn btn-primary">Get in Touch</a>
-          <a href="#about" class="btn btn-secondary">Learn More</a>
+          <a href="#contact" class="btn btn-primary">Get in touch</a>
+          <a href="#about" class="btn btn-secondary">See my work</a>
+        </div>
+        <div class="social-links">
+          {socialLinks.map(({ label, icon, url }) => (
+            <a href={url} target="_blank" rel="noopener" aria-label={label}><i class={`fab ${icon}`}></i></a>
+          ))}
         </div>
       </div>
-      <div class="hero-image">
-        <img src={profile.image} alt={`${profile.name} - ${profile.role} at ${profile.company}`} width="400" height="400" loading="eager" />
-      </div>
+      <img class="hero-image" src={profile.image} alt={`${profile.name} - ${profile.role} at ${profile.company}`} width="960" height="957" loading="eager" />
     </div>
+    <dl class="stats">
+      {stats.map(({ value, label }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+    </dl>
   </div>
 </section>

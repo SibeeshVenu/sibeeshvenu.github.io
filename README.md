@@ -16,7 +16,7 @@ Personal portfolio website showcasing my professional experience, skills, and ac
 - **Fully Responsive** - Mobile-first approach, works on all devices
 - **Fast Loading** - Optimized for performance
 - **SEO Optimized** - Comprehensive meta tags and structured data
-- **Accessible** - WCAG compliant with proper semantic HTML
+- **Accessible** - Semantic HTML, with dark mode and reduced-motion support
 
 ## 🛠️ Technologies
 
@@ -29,10 +29,12 @@ Personal portfolio website showcasing my professional experience, skills, and ac
 
 ## 📱 Sections
 
-- **Home** - Hero section with introduction
-- **About** - Professional background and stats
+- **Home** - Headline and key numbers
+- **About** - Short introduction and impact highlights
 - **Experience** - Career timeline
+- **Writing & community** - Latest blog posts (read at build time) and profiles
 - **Skills** - Technical competencies
+- **Beyond code** - Life outside work
 - **Contact** - Ways to get in touch
 
 ## 🎨 Design Principles
@@ -47,8 +49,8 @@ Personal portfolio website showcasing my professional experience, skills, and ac
 
 ```
 ├── src/
-│   ├── data/profile.ts    # Most site content: stats, experience, skills, links
-│   ├── data/about.json    # About Me paragraphs
+│   ├── data/profile.ts    # Site content: intro, impact, experience, skills, links
+│   ├── data/posts.ts      # Latest posts from the blog feed, read at build time
 │   ├── components/        # One component per section
 │   ├── pages/index.astro  # The page
 │   └── styles/global.css

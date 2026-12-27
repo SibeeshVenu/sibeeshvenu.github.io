@@ -1,10 +1,12 @@
 ---
-interface Props { id: string; title: string; gray?: boolean }
-const { id, title, gray = false } = Astro.props;
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
 ---
-<section id={id} class:list={['section', { 'section-gray': gray }]}>
-  <div class="container">
+<section id={id} class="section">
+  <div class="container section-layout">
     <h2 class="section-title">{title}</h2>
-    <slot />
+    <div class="section-body">
+      <slot />
+    </div>
   </div>
 </section>

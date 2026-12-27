@@ -1,29 +1,30 @@
 ---
 import Section from './Section.astro';
 import { community } from '../data/profile';
+import { latestPosts } from '../data/posts';
+const posts = await latestPosts();
+const month = new Intl.DateTimeFormat('en-IE', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
-<Section id="community" title="Community Impact & Recognition">
-  <div class="community-grid">
-    {community.map((card) => (
-      <div class:list={['community-card', { featured: card.featured }]}>
-        <div class="community-icon"><i class={card.icon}></i></div>
-        <h3>{card.title}</h3>
-        <p class="community-stat">{card.stat}</p>
-        <p class="community-description">{card.description}</p>
-        <a href={card.link} target="_blank" rel="noopener" class="community-link">
-          {card.linkText} <i class="fas fa-arrow-right"></i>
+<Section id="community" title="Writing & community">
+  {posts.length > 0 && (
+    <ol class="rows posts">
+      {posts.map(({ title, link, date }) => (
+        <li class="row">
+          <span class="row-label">{month.format(date)}</span>
+          <a href={link} target="_blank" rel="noopener">{title}</a>
+        </li>
+      ))}
+    </ol>
+  )}
+  <ul class="link-grid">
+    {community.map(({ title, icon, stat, link }) => (
+      <li>
+        <a href={link} target="_blank" rel="noopener">
+          <i class={icon}></i>
+          <span><strong>{title}</strong>{stat}</span>
         </a>
-      </div>
+      </li>
     ))}
-  </div>
-  <div class="mvp-banner">
-        <div class="mvp-content">
-          <i class="fas fa-trophy"></i>
-          <div>
-            <h4>Microsoft Most Valuable Professional (MVP)</h4>
-            <p>Awarded for 7 consecutive years (2016-2022) in recognition of exceptional technical community leadership
-              and expertise in Azure and Developer Technologies.</p>
-          </div>
-        </div>
-      </div>
+  </ul>
+  <p class="note"><i class="fas fa-trophy"></i> Microsoft Most Valuable Professional for 7 consecutive years (2016-2022), in Azure and Developer Technologies.</p>
 </Section>

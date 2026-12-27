@@ -23,7 +23,29 @@ export const stackOverflow = {
   reach: '9.5',
 };
 
-export const nav = ['Home', 'About', 'Experience', 'Community', 'Skills', 'Beyond Code', 'Contact'];
+export const nav = [
+  { label: 'About', id: 'about' },
+  { label: 'Experience', id: 'experience' },
+  { label: 'Writing', id: 'community' },
+  { label: 'Skills', id: 'skills' },
+  { label: 'Contact', id: 'contact' },
+];
+
+export const headline = 'I build secure, large‑scale systems that help security teams investigate threats faster.';
+
+export const intro = [
+  'I specialise in security engineering, threat intelligence, cloud platforms and large-scale distributed systems, leading work where engineering meets security, privacy and compliance.',
+  'I enjoy ambiguous problems that need deep technical ownership, cross-team architecture and influence without authority, and growing the engineers around me.',
+];
+
+export const impact = [
+  { metric: 'Days → ~1 hour', title: 'Security investigations', text: 'Led investigation platforms that turned multi-day, multi-team data retrieval into automated experiences.' },
+  { metric: 'Shared → dedicated', title: 'Production identity', text: 'Replaced shared identities with dedicated service identities across numerous engineering teams, with security capabilities uninterrupted.' },
+  { metric: 'Cloud migration', title: 'Platform modernisation', text: 'Independently led migrations of critical security services onto shared cloud platforms, strengthening compliance, scalability and disaster recovery.' },
+  { metric: 'Across teams', title: 'Engineering standards', text: 'Established common development structures, planning practices and migration approaches across multiple teams.' },
+  { metric: 'Mentoring', title: 'Growing engineers', text: 'Mentor engineers, take part in technical hiring, and introduced a mock interview programme for interns and engineers.' },
+  { metric: 'Award-winning', title: 'Accessibility hackathon', text: 'Created and led an accessibility-focused hackathon initiative addressing real-world community challenges.' },
+];
 
 export const socialLinks = [
   { label: 'GitHub', icon: 'fa-github', url: 'https://github.com/SibeeshVenu' },
@@ -43,8 +65,8 @@ export const stats = [
   { value: '1', label: 'Book Published' },
 ];
 
-export const experience = [
-  { date: 'April 2022 - Present', title: 'Senior → Principal Software Engineer', company: 'Microsoft, Ireland' },
+export const experience: { date: string; title: string; company: string; summary?: string }[] = [
+  { date: 'April 2022 - Present', title: 'Senior → Principal Software Engineer', company: 'Microsoft, Ireland', summary: 'Security investigation platforms, cloud migration and production identity.' },
   { date: 'March 2021 - February 2022', title: 'Product Director', company: 'LiveTiles, Ireland' },
   { date: 'October 2018 - March 2021', title: 'Full Stack Developer', company: 'MediaLesson GMBH, Germany' },
   { date: 'August 2016 - September 2018', title: 'Senior Software Engineer', company: 'Cognizant Technology Solutions, India' },
@@ -87,12 +109,7 @@ export const skills: Record<string, string[]> = {
   'IoT & Edge': ['Azure IoT Hub', 'Raspberry Pi', 'Edge Devices'],
 };
 
-export const beyondCode = [
-  { icon: 'fa-blog', title: 'Blogging & Vlogging', text: 'I maintain an active blog and create travel vlogs in my native language Malayalam, sharing experiences and stories from my journeys.' },
-  { icon: 'fa-share-alt', title: 'Social Media Content', text: 'Creating and sharing content across social platforms, engaging with communities and discussing technology trends.' },
-  { icon: 'fa-plane', title: 'Travel Enthusiast', text: 'Passionate about exploring new places, experiencing different cultures, and capturing memories through travel.' },
-  { icon: 'fa-map-marked-alt', title: 'Google Maps Contributor', text: 'Level 9 Local Guide helping others discover great places through detailed reviews, photos, and location updates.' },
-  { icon: 'fa-car', title: 'Night Drives', text: 'Enjoying peaceful night drives when time permits - a perfect way to unwind and clear the mind after a long day.' },
-  { icon: 'fa-dumbbell', title: 'Fitness & Exercise', text: 'Committed to maintaining a healthy lifestyle through regular exercise, keeping both body and mind in peak condition.' },
-  { icon: 'fa-comments', title: 'Technology Discussions', text: 'Engaging in conversations about emerging technologies, industry trends, and sharing insights with fellow tech enthusiasts.' },
-];
+export const beyondCode = {
+  text: 'Outside work I blog, make travel vlogs in Malayalam, contribute to Google Maps as a Level 9 Local Guide, enjoy night drives and stay active.',
+  icons: ['fa-video', 'fa-plane', 'fa-map-location-dot', 'fa-car', 'fa-dumbbell'],
+};

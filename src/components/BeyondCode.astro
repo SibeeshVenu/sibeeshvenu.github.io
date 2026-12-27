@@ -2,18 +2,9 @@
 import Section from './Section.astro';
 import { beyondCode } from '../data/profile';
 ---
-<Section id="beyond-code" title="Beyond Code">
-  <p class="section-description">
-    When I'm not coding, I enjoy exploring the world, sharing experiences, and staying active.
-    Here's a glimpse into my life outside of software development.
+<Section id="beyond-code" title="Beyond code">
+  <p class="lead">{beyondCode.text}</p>
+  <p class="beyond-icons" aria-hidden="true">
+    {beyondCode.icons.map((icon) => <i class={`fas ${icon}`}></i>)}
   </p>
-  <div class="beyond-code-grid">
-    {beyondCode.map(({ icon, title, text }) => (
-      <div class="beyond-code-card">
-        <i class={`fas ${icon}`}></i>
-        <h3>{title}</h3>
-        <p>{text}</p>
-      </div>
-    ))}
-  </div>
 </Section>

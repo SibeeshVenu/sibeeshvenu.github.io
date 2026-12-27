@@ -2,15 +2,13 @@
 import Section from './Section.astro';
 import { skills } from '../data/profile';
 ---
-<Section id="skills" title="Skills & Technologies" gray>
-  <div class="skills-grid">
+<Section id="skills" title="Skills">
+  <dl class="rows">
     {Object.entries(skills).map(([category, tags]) => (
-      <div class="skill-category">
-        <h3>{category}</h3>
-        <div class="skill-tags">
-          {tags.map((tag) => <span class="tag">{tag}</span>)}
-        </div>
+      <div class="row">
+        <dt class="row-label">{category}</dt>
+        <dd>{tags.join(' · ')}</dd>
       </div>
     ))}
-  </div>
+  </dl>
 </Section>
