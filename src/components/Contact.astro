@@ -1,0 +1,23 @@
+---
+import Section from './Section.astro';
+import { profile } from '../data/profile';
+---
+<Section id="contact" title="Get In Touch" gray>
+  <div class="contact-content">
+    <p class="contact-description">
+      I'm always interested in hearing about new opportunities, collaborations, or just having a chat about technology.
+      Feel free to reach out through any of the channels below.
+    </p>
+    <div class="contact-cards">
+      <a href={`mailto:${profile.email}`} class="contact-card">
+        <i class="fas fa-envelope"></i><h3>Email</h3><p>{profile.email}</p>
+      </a>
+      <a href={profile.blog} target="_blank" rel="noopener" class="contact-card">
+        <i class="fas fa-blog"></i><h3>Blog</h3><p>sibeeshpassion.com</p>
+      </a>
+      <a href="https://www.linkedin.com/in/SibeeshVenu" target="_blank" rel="noopener" class="contact-card">
+        <i class="fab fa-linkedin"></i><h3>LinkedIn</h3><p>Connect with me</p>
+      </a>
+    </div>
+  </div>
+</Section>

@@ -1,0 +1,18 @@
+---
+import Section from './Section.astro';
+import { experience } from '../data/profile';
+---
+<Section id="experience" title="Experience" gray>
+  <div class="timeline">
+    {experience.map(({ date, title, company }) => (
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">{date}</span>
+          <h3>{title}</h3>
+          <h4>{company}</h4>
+        </div>
+      </div>
+    ))}
+  </div>
+</Section>

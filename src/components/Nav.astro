@@ -1,0 +1,31 @@
+---
+import { nav } from '../data/profile';
+const slug = (label: string) => label.toLowerCase().replaceAll(' ', '-');
+---
+<nav class="navbar">
+  <div class="container">
+    <a href="#home" class="logo">SV</a>
+    <button class="mobile-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-menu">
+      {nav.map((label) => <li><a href={`#${slug(label)}`}>{label}</a></li>)}
+    </ul>
+  </div>
+</nav>
+
+<script>
+  const navbar = document.querySelector('.navbar')!;
+  const toggle = document.querySelector('.mobile-toggle')!;
+  const menu = document.querySelector('.nav-menu')!;
+
+  const setOpen = (open: boolean) => {
+    toggle.classList.toggle('active', open);
+    menu.classList.toggle('active', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+
+  toggle.addEventListener('click', () => setOpen(!menu.classList.contains('active')));
+  menu.addEventListener('click', () => setOpen(false));
+  window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 50));
+</script>

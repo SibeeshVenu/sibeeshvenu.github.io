@@ -1,0 +1,25 @@
+---
+import Section from './Section.astro';
+import about from '../data/about.json';
+import { profile, socialLinks, stats } from '../data/profile';
+---
+<Section id="about" title="About Me">
+  <div class="about-content">
+    <div class="about-text">
+      {about.map((paragraph) => <p set:html={paragraph} />)}
+      <div class="about-info">
+        <div class="info-item"><i class="fas fa-envelope"></i><a href={`mailto:${profile.email}`}>{profile.email}</a></div>
+        <div class="info-item"><i class="fas fa-globe"></i><a href={profile.blog} target="_blank" rel="noopener">sibeeshpassion.com</a></div>
+        <div class="info-item"><i class="fas fa-map-marker-alt"></i><span>{profile.location}</span></div>
+      </div>
+      <div class="social-links">
+        {socialLinks.map(({ label, icon, url }) => (
+          <a href={url} target="_blank" rel="noopener" aria-label={label}><i class={`fab ${icon}`}></i></a>
+        ))}
+      </div>
+    </div>
+    <div class="about-stats">
+      {stats.map(({ value, label }) => <div class="stat-card"><h3>{value}</h3><p>{label}</p></div>)}
+    </div>
+  </div>
+</Section>

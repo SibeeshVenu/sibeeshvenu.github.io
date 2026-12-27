@@ -1,0 +1,16 @@
+---
+import Section from './Section.astro';
+import { skills } from '../data/profile';
+---
+<Section id="skills" title="Skills & Technologies" gray>
+  <div class="skills-grid">
+    {Object.entries(skills).map(([category, tags]) => (
+      <div class="skill-category">
+        <h3>{category}</h3>
+        <div class="skill-tags">
+          {tags.map((tag) => <span class="tag">{tag}</span>)}
+        </div>
+      </div>
+    ))}
+  </div>
+</Section>

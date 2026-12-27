@@ -1,0 +1,10 @@
+---
+import { profile } from '../data/profile';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container">
+    <p>&copy; {year} {profile.name}. All rights reserved.</p>
+    <p>{profile.role} at {profile.company} | Former Microsoft MVP (2016-2022)</p>
+  </div>
+</footer>

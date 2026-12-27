@@ -1,6 +1,6 @@
 # Sibeesh Venu - Portfolio Website
 
-> Senior Software Engineer at Microsoft | Azure Expert | Former Microsoft MVP (2016-2022)
+> Principal Software Engineer at Microsoft | Azure Expert | Former Microsoft MVP (2016-2022)
 
 ## 🚀 Live Site
 
@@ -16,17 +16,16 @@ Personal portfolio website showcasing my professional experience, skills, and ac
 - **Fully Responsive** - Mobile-first approach, works on all devices
 - **Fast Loading** - Optimized for performance
 - **SEO Optimized** - Comprehensive meta tags and structured data
-- **PWA Ready** - Service worker for offline functionality
 - **Accessible** - WCAG compliant with proper semantic HTML
 
 ## 🛠️ Technologies
 
+- **Astro** - Static site generator (no UI framework)
 - **HTML5** - Semantic markup
 - **CSS3** - Modern styling with CSS custom properties
 - **JavaScript** - Vanilla JS for interactions
 - **Font Awesome 6** - Icons
 - **Inter Font** - Typography
-- **Service Workers** - Offline support
 
 ## 📱 Sections
 
@@ -47,31 +46,21 @@ Personal portfolio website showcasing my professional experience, skills, and ac
 ## 📦 Project Structure
 
 ```
-├── css/
-│   ├── resume.css         # Source CSS
-│   └── resume.min.css     # Minified CSS
-├── img/
-│   ├── profile.jpg        # Main profile photo (used everywhere)
-│   ├── favicon-*.png      # Favicon in multiple sizes
-│   └── apple-touch-icon-*.png  # Apple touch icons
-├── index.html            # Main HTML file
-├── sitemap.xml          # SEO sitemap
-├── robots.txt           # Crawler directives
-└── humans.txt           # Developer credits
+├── src/
+│   ├── data/profile.ts    # Most site content: stats, experience, skills, links
+│   ├── data/about.json    # About Me paragraphs
+│   ├── components/        # One component per section
+│   ├── pages/index.astro  # The page
+│   └── styles/global.css
+├── public/                # Copied as is: images, CNAME, robots.txt, sitemap.xml
+└── .github/workflows/     # Build and deploy to GitHub Pages
 ```
-
-## 🚀 Performance
-
-- **Lighthouse Score**: 95+ across all metrics
-- **Mobile-Friendly**: 100/100
-- **Fast Loading**: < 1s first paint
-- **Optimized Assets**: Minified CSS, lazy loading images
 
 ## 📝 Content
 
 All content reflects my professional journey:
-- 12+ years of software development experience
-- Senior Software Engineer at Microsoft
+- 13+ years of software development experience
+- Principal Software Engineer at Microsoft
 - Former Microsoft MVP (2016-2022)
 - Author of "ASP.NET Core and Azure with Raspberry Pi 4"
 - 500+ technical articles published
@@ -83,12 +72,15 @@ All content reflects my professional journey:
 git clone https://github.com/sibeeshvenu/sibeeshvenu.github.io.git
 ```
 
-2. Open `index.html` in your browser or use a local server:
+2. Install and run (Node 22.23.4 or later)
 ```bash
-python -m http.server 8000
-# or
-npx serve
+npm install
+npm run dev
 ```
+
+## 🚢 Deployment
+
+Pushing to `master` builds and deploys the site. In the repository settings, **Pages → Source** must be set to **GitHub Actions**.
 
 ## 📈 SEO & Analytics
 

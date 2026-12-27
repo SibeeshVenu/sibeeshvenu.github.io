@@ -1,0 +1,29 @@
+---
+import Section from './Section.astro';
+import { community } from '../data/profile';
+---
+<Section id="community" title="Community Impact & Recognition">
+  <div class="community-grid">
+    {community.map((card) => (
+      <div class:list={['community-card', { featured: card.featured }]}>
+        <div class="community-icon"><i class={card.icon}></i></div>
+        <h3>{card.title}</h3>
+        <p class="community-stat">{card.stat}</p>
+        <p class="community-description">{card.description}</p>
+        <a href={card.link} target="_blank" rel="noopener" class="community-link">
+          {card.linkText} <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    ))}
+  </div>
+  <div class="mvp-banner">
+        <div class="mvp-content">
+          <i class="fas fa-trophy"></i>
+          <div>
+            <h4>Microsoft Most Valuable Professional (MVP)</h4>
+            <p>Awarded for 7 consecutive years (2016-2022) in recognition of exceptional technical community leadership
+              and expertise in Azure and Developer Technologies.</p>
+          </div>
+        </div>
+      </div>
+</Section>
